@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Mroczny Tryb – kopia ustawień</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <style>
+    body { width: auto; max-width: 560px; margin: 32px auto; padding: 0 16px; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    p { color: var(--muted); }
+    .card { display: grid; gap: 10px; margin: 16px 0; padding: 16px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    #status { min-height: 20px; font-size: 13px; }
+    #status.ok { color: #7ee2a8; }
+    #status.err { color: #ff8a8a; }
+  </style>
+</head>
+<body>
+  <h1>Mroczny Tryb – kopia ustawień</h1>
+  <p>Zapisz wszystkie ustawienia (wersja kolorystyczna, suwaki, ustawienia witryn) do pliku
+     i wczytaj je na innym komputerze.</p>
+
+  <section class="card">
+    <h2>Eksport</h2>
+    <div class="row"><button class="btn" id="export" type="button">Pobierz plik JSON</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Import</h2>
+    <p>Import zastępuje bieżące ustawienia. Nieprawidłowe wartości w pliku są pomijane.</p>
+    <div class="row">
+      <input type="file" id="file" accept=".json,application/json">
+    </div>
+  </section>
+
+  <div id="status" role="status"></div>
+
+  <script src="../shared/core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

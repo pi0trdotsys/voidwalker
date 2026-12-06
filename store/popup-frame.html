@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Mroczny Tryb</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../icons/icon32.png" width="24" height="24" alt="">
+      <h1>Mroczny Tryb</h1>
+    </div>
+    <label class="switch" title="Włącz / wyłącz (Alt+Shift+D)">
+      <input type="checkbox" id="enabled">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <main id="main">
+    <section id="siteRow" class="card" hidden>
+      <div class="site-info">
+        <span class="label">Ta strona</span>
+        <strong id="siteHost"></strong>
+      </div>
+      <select id="siteSelect"></select>
+    </section>
+
+    <section>
+      <h2>Wersja kolorystyczna <small>(najedź, by zobaczyć podgląd)</small></h2>
+      <div id="presets" class="presets" role="radiogroup" aria-label="Wersja kolorystyczna"></div>
+      <p id="presetName"></p>
+      <div id="customRow" class="custom" hidden>
+        <label>Tło <input type="color" id="customBg"></label>
+        <label>Tekst <input type="color" id="customFg"></label>
+      </div>
+    </section>
+
+    <section class="card tune">
+      <label id="tweakRow" class="check" hidden>
+        <input type="checkbox" id="tweak">
+        <span>Własne ustawienia dla tej strony</span>
+      </label>
+      <label class="field">
+        <span>Silnik</span>
+        <select id="engine">
+          <option value="filter">Filtr – szybki, uniwersalny</option>
+          <option value="dynamic">Dynamiczny – dokładniejsze kolory</option>
+        </select>
+      </label>
+      <label class="slider">
+        <span>Jasność <output id="brightnessOut"></output></span>
+        <input type="range" id="brightness" min="50" max="150" step="1">
+      </label>
+      <label class="slider">
+        <span>Kontrast <output id="contrastOut"></output></span>
+        <input type="range" id="contrast" min="50" max="150" step="1">
+      </label>
+      <label class="slider">
+        <span>Ocieplenie (mniej niebieskiego) <output id="sepiaOut"></output></span>
+        <input type="range" id="sepia" min="0" max="80" step="1">
+      </label>
+      <label class="slider">
+        <span>Jasność zdjęć i wideo <output id="imageBrightnessOut"></output></span>
+        <input type="range" id="imageBrightness" min="40" max="100" step="1">
+      </label>
+    </section>
+
+    <section class="checks">
+      <label class="check">
+        <input type="checkbox" id="skipDark">
+        <span>Pomijaj strony, które już są ciemne</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="followSystem">
+        <span>Włączaj tylko przy ciemnym motywie systemu</span>
+      </label>
+    </section>
+  </main>
+
+  <footer>
+    <div class="actions">
+      <button id="reset" type="button">Przywróć domyślne</button>
+      <button id="backup" type="button">Kopia ustawień…</button>
+    </div>
+    <span class="hint">Alt+Shift+D – włącz/wyłącz · Alt+Shift+N – następna wersja</span>
+  </footer>
+
+  <script src="stub.js"></script>
+  <script src="../shared/core.js"></script>
+  <script src="../popup/popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zrzut popupu</title>
+<style>
+  body { margin: 0; width: 1280px; height: 800px; overflow: hidden; color: #e6e8ee;
+         font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+         background: radial-gradient(1200px 700px at 20% 10%, #1d2540, #0b0d16 70%);
+         display: flex; align-items: center; justify-content: center; gap: 90px; }
+  .text { max-width: 480px; }
+  .text h1 { font-size: 46px; line-height: 1.1; margin: 0 0 16px; }
+  .text p { color: #aab2c5; font-size: 19px; margin: 0 0 22px; }
+  .text li { margin: 10px 0; font-size: 18px; list-style: none; padding-left: 28px; position: relative; }
+  .text li::before { content: "✓"; position: absolute; left: 0; color: #7aa2ff; font-weight: 700; }
+  ul { padding: 0; margin: 0; }
+  iframe { width: 340px; height: 720px; border: 1px solid #2c303a; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #15171c; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <h1>10 wersji trybu ciemnego</h1>
+    <p>Jedno kliknięcie, podgląd na żywo i ustawienia osobno dla każdej strony.</p>
+    <ul>
+      <li>Podgląd po najechaniu na kafelek</li>
+      <li>Silnik filtra lub dynamiczny</li>
+      <li>Jasność, kontrast, ocieplenie</li>
+      <li>Skróty klawiszowe i menu kontekstowe</li>
+    </ul>
+  </div>
+  <iframe src="popup-frame.html#preset=midnight"></iframe>
+</body>
+</html>

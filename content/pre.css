@@ -1,0 +1,5 @@
+/* Wstrzykiwane przed malowaniem (rejestrowane dynamicznie w background.js).
+   Zapobiega białemu błyskowi; skrypt treści ustawia data-mt i zdejmuje tę regułę. */
+html:not([data-mt]) {
+  background-color: #17181b !important;
+}

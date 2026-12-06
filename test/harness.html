@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Harness – Mroczny Tryb</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #222; }
+  .bar { position: fixed; top: 0; left: 0; right: 0; background: #f3f3f3; padding: 8px 24px; border-bottom: 1px solid #ccc; z-index: 5; }
+  main { margin-top: 56px; max-width: 760px; }
+  a { color: #0645ad; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin: 12px 0; background: #fafafa; }
+  .btn { background: #d9342b; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; }
+  .menu { display: flex; gap: 6px; }
+  .menu a { padding: 6px 12px; border-radius: 6px; background: #eef2ff; text-decoration: none; color: #1a237e; }
+  .menu a:hover { background: #1a237e; color: #fff; }
+  .grad { height: 40px; border-radius: 6px; background: linear-gradient(90deg, #f8f8f8, #dfe6ff); border: 1px solid #99a; }
+  .hero { height: 90px; border-radius: 8px; color: #fff; padding: 12px; font-weight: 700;
+          background-image: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"), linear-gradient(135deg,#2b6cb0,#d69e2e); background-color: #2b6cb0; }
+  .dark-nav { background: #14213d; color: #fff; padding: 10px 14px; border-radius: 8px; }
+  .row { display: flex; gap: 12px; align-items: center; }
+  .box { width: 160px; height: 90px; overflow: auto; border: 1px solid #aaa; }
+</style>
+</head>
+<body>
+<div class="bar">
+  Wersja: <select id="sel"></select>
+  Silnik: <select id="eng"><option value="filter">filtr</option><option value="dynamic">dynamiczny</option></select>
+  <label><input type="checkbox" id="en" checked> włączony</label>
+</div>
+<main>
+  <h1>Nagłówek strony testowej</h1>
+  <p>Zwykły akapit tekstu na białym tle, z <a href="#">linkiem niebieskim</a> i <b>pogrubieniem</b>.</p>
+  <div class="dark-nav">Ciemny pasek nawigacji (już ciemny)</div>
+  <div class="menu" style="margin-top:10px"><a href="#">Menu 1 (hover)</a><a href="#">Menu 2</a><a href="#">Menu 3</a></div>
+  <div class="card"><p>Karta z szarym tłem i obramowaniem.</p><button class="btn">Czerwony przycisk</button></div>
+  <div class="row">
+    <canvas id="cv" width="160" height="80"></canvas>
+    <img id="im" width="160" height="80" alt="obrazek">
+    <div class="grad" style="flex:1"></div>
+  </div>
+  <div class="hero" id="hero">Hero z tłem-obrazkiem (white text)</div>
+  <div class="row" style="margin-top:12px">
+    <span>Logo SVG (czarne):</span>
+    <img id="svgBlack" width="40" height="40" alt="">
+    <span>(białe):</span>
+    <span style="background:#222;padding:4px"><img id="svgWhite" width="40" height="40" alt=""></span>
+    <span>inline:</span>
+    <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#111"/><rect x="14" y="14" width="12" height="12" fill="#e53935"/></svg>
+  </div>
+  <p><input value="pole tekstowe"> <select><option>lista</option></select></p>
+  <div class="box"><div style="height:400px">przewijany blok</div></div>
+  <div style="height:900px"></div>
+  <p>Koniec strony.</p>
+</main>
+
+<script>
+  // Atrapa API rozszerzeń – tylko do testów poza Chrome.
+  (function () {
+    let store = { preset: 'graphite', enabled: true, skipDark: false };
+    const listeners = [];
+    window.chrome = {
+      runtime: {
+        lastError: null,
+        sendMessage: (msg, cb) => cb && cb({ ok: false })
+      },
+      storage: {
+        local: {
+          get: (k, cb) => cb(JSON.parse(JSON.stringify(store))),
+          set: (p) => { Object.assign(store, p); listeners.forEach((l) => l(p, 'local')); }
+        },
+        onChanged: { addListener: (l) => listeners.push(l) }
+      }
+    };
+  })();
+</script>
+<script src="../shared/core.js"></script>
+<script>
+  const cv = document.getElementById('cv').getContext('2d');
+  const g = cv.createLinearGradient(0, 0, 160, 80); g.addColorStop(0, '#e53935'); g.addColorStop(1, '#1e88e5');
+  cv.fillStyle = g; cv.fillRect(0, 0, 160, 80); cv.fillStyle = '#fff'; cv.fillRect(10, 10, 40, 20);
+  const c2 = document.createElement('canvas'); c2.width = 160; c2.height = 80;
+  const x = c2.getContext('2d'); const g2 = x.createLinearGradient(0, 0, 160, 0);
+  g2.addColorStop(0, '#43a047'); g2.addColorStop(1, '#fdd835'); x.fillStyle = g2; x.fillRect(0, 0, 160, 80);
+  document.getElementById('im').src = c2.toDataURL();
+  const svg = (fill) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="' + fill + '"/></svg>');
+  document.getElementById('svgBlack').src = svg('#000000');
+  document.getElementById('svgWhite').src = svg('#ffffff');
+</script>
+<script src="../content/content.js"></script>
+<script>
+  const sel = document.getElementById('sel');
+  DM.PRESETS.forEach((p) => sel.add(new Option(p.name, p.id)));
+  sel.value = 'graphite';
+  sel.onchange = () => chrome.storage.local.set({ preset: sel.value });
+  document.getElementById('eng').onchange = (e) => chrome.storage.local.set({ engine: e.target.value });
+  document.getElementById('en').onchange = (e) => chrome.storage.local.set({ enabled: e.target.checked });
+</script>
+</body>
+</html>

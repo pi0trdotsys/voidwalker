@@ -6,7 +6,7 @@ Publikacja wymaga konta deweloperskiego (jednorazowa opłata rejestracyjna) i wy
 
 ## Krótki opis (do 132 znaków)
 
-Własny tryb ciemny dla każdej strony: 10 wersji kolorystycznych, dwa silniki, ustawienia per witryna.
+Własny tryb ciemny dla każdej strony: 11 wersji kolorystycznych, dwa silniki, ustawienia per witryna.
 
 ## Opis
 

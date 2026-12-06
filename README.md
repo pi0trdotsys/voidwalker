@@ -2,7 +2,7 @@
 
 Własny tryb ciemny dla dowolnej strony, w **10 wersjach kolorystycznych**:
 Klasyczny, OLED (czerń), Grafit, Przygaszony, Północ, Las, Śliwka, Ciepły (wieczór),
-Wysoki kontrast oraz Własny (dowolne kolory tła i tekstu).
+Wysoki kontrast, Pustka oraz Własny (dowolne kolory tła i tekstu).
 
 ## Instalacja w Thorium
 

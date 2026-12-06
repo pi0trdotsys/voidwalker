@@ -21,6 +21,7 @@
     { id: 'plum',     name: 'Śliwka',           bg: '#1a1423', fg: '#e5d9f2' },
     { id: 'warm',     name: 'Ciepły (wieczór)', bg: '#1c1814', fg: '#e8dcc8' },
     { id: 'contrast', name: 'Wysoki kontrast',  bg: '#000000', fg: '#ffffff' },
+    { id: 'void',     name: 'Pustka',           bg: '#0a0610', fg: '#e6d4ff' },
     { id: 'custom',   name: 'Własny',           bg: null,      fg: null }
   ];
 

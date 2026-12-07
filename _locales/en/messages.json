@@ -155,5 +155,20 @@
   },
   "customFg": {
     "message": "Text"
+  },
+  "useDefaultExcludes": {
+    "message": "Skip sites where filters look bad (editors, maps)"
+  },
+  "scheduleOnly": {
+    "message": "Only during these hours"
+  },
+  "scheduleFrom": {
+    "message": "From"
+  },
+  "scheduleTo": {
+    "message": "to"
+  },
+  "siteExcludedHint": {
+    "message": "Skipped by default on this site. Pick \"Always\" to override."
   }
 }

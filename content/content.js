@@ -22,8 +22,12 @@
   const KEEP = 'data-mt-keep';          // (filtr) element z obrazkiem w tle – przywracamy mu oryginał
   const SVGDARK = 'data-mt-svg-dark';   // <img> z ciemnym SVG – ma się odwracać razem ze stroną
   const NS = 'http://www.w3.org/2000/svg';
-  const ATTR = { bg: 'data-mt-bg', fg: 'data-mt-fg', bd: 'data-mt-bd', bi: 'data-mt-bi', fl: 'data-mt-fl', st: 'data-mt-st' };
-  const PROP = { bg: 'background-color', fg: 'color', bd: 'border-color', bi: 'background-image', fl: 'fill', st: 'stroke' };
+  const ATTR = { bg: 'data-mt-bg', fg: 'data-mt-fg', bd: 'data-mt-bd', bi: 'data-mt-bi', fl: 'data-mt-fl', st: 'data-mt-st',
+    xb: 'data-mt-xb', xi: 'data-mt-xi', ab: 'data-mt-ab', ai: 'data-mt-ai' };
+  const PROP = { bg: 'background-color', fg: 'color', bd: 'border-color', bi: 'background-image', fl: 'fill', st: 'stroke',
+    xb: 'background-color', xi: 'background-image', ab: 'background-color', ai: 'background-image' };
+  // Pseudo-elementy (::before / ::after) – ten sam mechanizm tokenów, inny selektor.
+  const SUFFIX = { xb: '::before', xi: '::before', ab: '::after', ai: '::after' };
   const SKIP = new Set(['HEAD', 'META', 'LINK', 'STYLE', 'SCRIPT', 'TITLE', 'NOSCRIPT', 'BASE', 'TEMPLATE']);
 
   const isTop = window.top === window;
@@ -285,6 +289,7 @@
 
   // ===================================================== SILNIK: DYNAMICZNY
 
+  const MO_OPTS = { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] };
   let dyn = null; // { key, preset, maps, sheet, q, head, scheduled, mo, rescanTimer }
 
   function dynToken(kind, value) {
@@ -292,12 +297,32 @@
     if (idx === undefined) {
       idx = dyn.maps[kind].size + 1;
       dyn.maps[kind].set(value, idx);
-      try {
-        dyn.sheet.insertRule('[' + ATTR[kind] + '="' + idx + '"]{' + PROP[kind] +
-          ':' + value + ' !important}', dyn.sheet.cssRules.length);
-      } catch (e) { /* nieprawidłowa wartość – pomijamy */ }
+      const text = '[' + ATTR[kind] + '="' + idx + '"]' + (SUFFIX[kind] || '') + '{' + PROP[kind] + ':' + value + ' !important}';
+      dyn.ruleTexts.push(text);
+      addRule(dyn.sheet, text);
+      for (const r of dyn.roots.values()) addRule(r.sheet, text);
     }
     return idx;
+  }
+
+  function addRule(sheet, text) {
+    try { sheet.insertRule(text, sheet.cssRules.length); } catch (e) { /* nieprawidłowa wartość – pomijamy */ }
+  }
+
+  // Shadow DOM (otwarte korzenie): osobny arkusz z kopią reguł + ten sam obserwator.
+  function registerRoot(sr) {
+    if (!dyn || dyn.roots.has(sr)) return;
+    const st = document.createElement('style');
+    st.id = RULES_ID;
+    sr.appendChild(st);
+    const entry = { sheet: st.sheet, style: st };
+    dyn.roots.set(sr, entry);
+    if (entry.sheet) for (const t of dyn.ruleTexts) addRule(entry.sheet, t);
+    dyn.mo.observe(sr, MO_OPTS);
+    sr.addEventListener('transitionend', onTransEnd, true);
+    const all = sr.querySelectorAll('*');
+    for (let i = 0; i < all.length; i++) dyn.q.push(all[i]);
+    dynSchedule();
   }
 
   function setTok(el, kind, value) {
@@ -306,6 +331,7 @@
 
   function processEl(el) {
     if (!dyn || el.nodeType !== 1 || SKIP.has(el.tagName)) return;
+    if (el.shadowRoot) registerRoot(el.shadowRoot);
     for (const k in ATTR) if (el.hasAttribute(ATTR[k])) el.removeAttribute(ATTR[k]);
     origBg.delete(el);
 
@@ -337,13 +363,28 @@
     }
 
     // gradienty (bez obrazków): przekolorowujemy jasne kolory
-    const bi = cs.backgroundImage;
-    if (bi && bi !== 'none' && bi.indexOf('gradient(') !== -1 && bi.indexOf('url(') === -1) {
+    const regrad = (bi) => {
+      if (!bi || bi === 'none' || bi.indexOf('gradient(') === -1 || bi.indexOf('url(') !== -1) return null;
       const nb = bi.replace(/rgba?\([^)]*\)/g, (m) => {
         const q = parseRgba(m);
         return q && lum(q) > 0.5 ? rgbaStr(M(q), q.a) : m;
       });
-      if (nb !== bi) setTok(el, 'bi', nb);
+      return nb !== bi ? nb : null;
+    };
+    const nb = regrad(cs.backgroundImage);
+    if (nb) setTok(el, 'bi', nb);
+
+    // pseudo-elementy z jasnym tłem lub gradientem (np. zanikające krawędzie przewijanych list)
+    if (!(el instanceof SVGElement)) {
+      for (const [pseudo, kb, ki] of [['::before', 'xb', 'xi'], ['::after', 'ab', 'ai']]) {
+        const ps = getComputedStyle(el, pseudo);
+        const ct = ps.content;
+        if (!ct || ct === 'none' || ct === 'normal') continue;
+        const pb = parseRgba(ps.backgroundColor);
+        if (pb && pb.a > 0.05 && lum(pb) > 0.5) setTok(el, kb, rgbaStr(M(pb), pb.a));
+        const pg = regrad(ps.backgroundImage);
+        if (pg) setTok(el, ki, pg);
+      }
     }
 
     // inline SVG: wypełnienie i kontur
@@ -380,6 +421,10 @@
     if (!dyn) return;
     const all = document.getElementsByTagName('*');
     for (let i = 0; i < all.length; i++) dyn.q.push(all[i]);
+    for (const sr of dyn.roots.keys()) {
+      const inner = sr.querySelectorAll('*');
+      for (let i = 0; i < inner.length; i++) dyn.q.push(inner[i]);
+    }
     dynSchedule();
   }
 
@@ -390,10 +435,20 @@
 
   // Zmiana stanu (hover / focus) zmienia obliczone kolory – przeliczamy łańcuch elementów.
   function chain(el) {
-    for (let i = 0; i < 5 && el && el.nodeType === 1; i++) { processEl(el); el = el.parentElement; }
+    for (let i = 0; i < 5 && el && el.nodeType === 1; i++) {
+      processEl(el);
+      el = el.parentElement || (el.getRootNode() && el.getRootNode().host) || null;
+    }
   }
-  const onIn = (e) => { if (dyn) chain(e.target); };
-  const onOut = (e) => { const t = e.target; requestAnimationFrame(() => { if (dyn) chain(t); }); };
+  // composedPath()[0] – prawdziwy cel także wewnątrz otwartego Shadow DOM
+  const evTarget = (e) => (e.composedPath && e.composedPath()[0]) || e.target;
+  const onIn = (e) => { if (dyn) chain(evTarget(e)); };
+  const onOut = (e) => { const t = evTarget(e); requestAnimationFrame(() => { if (dyn) chain(t); }); };
+  // Elementy z transition mają w trakcie animacji pośrednie kolory – po jej końcu liczymy od nowa.
+  const onTransEnd = (e) => {
+    const t = e.target;
+    if (dyn && t && t.nodeType === 1) processEl(t);
+  };
   const onLoadCapture = (e) => {
     const t = e.target;
     if (!t || !t.tagName || !active) return;
@@ -420,9 +475,14 @@
     if (dyn.rescanTimer) clearTimeout(dyn.rescanTimer);
     const rules = document.getElementById(RULES_ID);
     if (rules) rules.remove();
+    const scopes = [document, ...dyn.roots.keys()];
+    for (const sr of dyn.roots.keys()) { const e = dyn.roots.get(sr); if (e.style) e.style.remove(); }
     for (const k in ATTR) {
-      document.querySelectorAll('[' + ATTR[k] + ']').forEach((el) => el.removeAttribute(ATTR[k]));
+      for (const sc of scopes) sc.querySelectorAll('[' + ATTR[k] + ']').forEach((el) => el.removeAttribute(ATTR[k]));
     }
+    for (const t of dyn.timers) clearTimeout(t);
+    document.removeEventListener('transitionend', onTransEnd, true);
+    for (const sr of dyn.roots.keys()) sr.removeEventListener('transitionend', onTransEnd, true);
     document.removeEventListener('mouseover', onIn, true);
     document.removeEventListener('focusin', onIn, true);
     document.removeEventListener('mouseout', onOut, true);
@@ -434,8 +494,9 @@
     const styleEl = ensureStyleEl(RULES_ID);
     dyn = {
       key, preset, q: [], head: 0, scheduled: false, mo: null, rescanTimer: 0,
-      sheet: styleEl.sheet,
-      maps: { bg: new Map(), fg: new Map(), bd: new Map(), bi: new Map(), fl: new Map(), st: new Map() }
+      sheet: styleEl.sheet, ruleTexts: [], roots: new Map(), timers: [],
+      maps: { bg: new Map(), fg: new Map(), bd: new Map(), bi: new Map(), fl: new Map(), st: new Map(),
+              xb: new Map(), xi: new Map(), ab: new Map(), ai: new Map() }
     };
     dyn.mo = new MutationObserver((muts) => {
       for (const m of muts) {
@@ -453,7 +514,10 @@
       }
       dynDrain(8); // synchronicznie, przed pierwszym malowaniem – bez błysku jasnych elementów
     });
-    dyn.mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    dyn.mo.observe(root, MO_OPTS);
+    // Korzenie Shadow DOM mogą powstać po pierwszym przebiegu – dodatkowe rescany.
+    for (const ms of [1500, 4000]) dyn.timers.push(setTimeout(dynRescan, ms));
+    document.addEventListener('transitionend', onTransEnd, true);
     document.addEventListener('mouseover', onIn, true);
     document.addEventListener('focusin', onIn, true);
     document.addEventListener('mouseout', onOut, true);
@@ -545,6 +609,8 @@
   } catch (e) { /* j.w. */ }
 
   mq.addEventListener('change', update);
+  // Harmonogram: sprawdzamy godzinę co 30 s.
+  setInterval(() => { if (settings.schedule && settings.schedule.enabled) update(); }, 30000);
   document.addEventListener('DOMContentLoaded', update);
   document.addEventListener('load', onLoadCapture, true);
   window.addEventListener('load', () => {

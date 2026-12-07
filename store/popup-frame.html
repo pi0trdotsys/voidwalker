@@ -23,13 +23,14 @@
         <span class="label" data-i18n="thisSite"></span>
         <strong id="siteHost"></strong>
       </div>
-      <select id="siteSelect"></select>
+      <select id="siteSelect" data-i18n-aria="thisSite"></select>
+      <p id="siteHint" class="hint" hidden data-i18n="siteExcludedHint"></p>
     </section>
 
     <section>
       <h2><span data-i18n="colorVersion"></span> <small data-i18n="hoverHint"></small></h2>
       <div id="presets" class="presets" role="radiogroup" data-i18n-aria="colorVersion"></div>
-      <p id="presetName"></p>
+      <p id="presetName" aria-live="polite"></p>
       <div id="customRow" class="custom" hidden>
         <label><span data-i18n="customBg"></span> <input type="color" id="customBg"></label>
         <label><span data-i18n="customFg"></span> <input type="color" id="customFg"></label>
@@ -75,6 +76,21 @@
         <input type="checkbox" id="followSystem">
         <span data-i18n="followSystem"></span>
       </label>
+      <label class="check">
+        <input type="checkbox" id="useDefaultExcludes">
+        <span data-i18n="useDefaultExcludes"></span>
+      </label>
+      <div class="sched">
+        <label class="check">
+          <input type="checkbox" id="scheduleOn">
+          <span data-i18n="scheduleOnly"></span>
+        </label>
+        <span class="times" id="times">
+          <input type="time" id="schedFrom" data-i18n-aria="scheduleFrom">
+          <span data-i18n="scheduleTo"></span>
+          <input type="time" id="schedTo" data-i18n-aria="scheduleTo">
+        </span>
+      </div>
     </section>
   </main>
 

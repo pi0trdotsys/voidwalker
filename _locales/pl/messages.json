@@ -155,5 +155,20 @@
   },
   "customFg": {
     "message": "Tekst"
+  },
+  "useDefaultExcludes": {
+    "message": "Pomijaj strony, na których filtr źle wygląda (edytory, mapy)"
+  },
+  "scheduleOnly": {
+    "message": "Tylko w wybranych godzinach"
+  },
+  "scheduleFrom": {
+    "message": "Od"
+  },
+  "scheduleTo": {
+    "message": "do"
+  },
+  "siteExcludedHint": {
+    "message": "Ta strona jest domyślnie pomijana. Wybierz „Zawsze”, aby to zmienić."
   }
 }

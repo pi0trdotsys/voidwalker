@@ -20,6 +20,7 @@ Pustka albo własne kolory tła i tekstu.
 - dwa silniki: szybki filtr oraz dynamiczny (dokładniejsze kolory),
 - ustawienia osobno dla każdej strony (wersja, silnik, jasność, kontrast, ocieplenie),
 - pomijanie stron, które już są ciemne, oraz tryb zależny od motywu systemu,
+- harmonogram (ciemny tryb tylko o wybranych godzinach) i lista wyjątków dla edytorów i map,
 - zdjęcia i wideo zachowują naturalne kolory, ciemne logo SVG pozostają czytelne,
 - brak białego błysku przy ładowaniu, ciemne paski przewijania,
 - skróty klawiszowe i menu kontekstowe, eksport i import ustawień.
@@ -43,6 +44,7 @@ Midnight, Forest, Plum, Warm evening, High contrast, Void, or your own backgroun
 - two engines: a fast filter and a dynamic one with more accurate colors,
 - per-site settings (version, engine, brightness, contrast, warmth),
 - skips pages that are already dark, optional "only when the OS is dark" mode,
+- schedule (only during chosen hours) and a skip list for editors and maps,
 - photos and videos keep natural colors, dark SVG logos stay readable,
 - no white flash while loading, dark scrollbars,
 - keyboard shortcuts, context menu, settings export and import.

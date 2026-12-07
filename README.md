@@ -22,6 +22,8 @@ Dark mode for any website, in **11 color versions** (Classic, OLED, Graphite, Di
 - dark SVG logos stay readable, photos and video keep natural colors,
 - context menu and shortcuts: **Alt+Shift+D** toggle, **Alt+Shift+N** next version,
 - settings export and import, skips pages that are already dark,
+- schedule (dark mode only during chosen hours) and a built-in skip list for editors and maps (Google Docs, Figma, …),
+- Dynamic engine also handles open Shadow DOM, pseudo-elements and iframes; keyboard-accessible popup,
 - interface in English and Polish (follows the browser language).
 
 ## Tech stack

@@ -24,7 +24,7 @@ async function updateBadge() {
 async function syncPrePaint() {
   try {
     const s = await getSettings();
-    const want = s.enabled && !s.followSystem;
+    const want = s.enabled && !s.followSystem && !s.schedule.enabled;
     const existing = await chrome.scripting.getRegisteredContentScripts({ ids: [PRE_ID] });
     if (want && !existing.length) {
       await chrome.scripting.registerContentScripts([{
@@ -113,7 +113,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (changes.enabled) updateBadge();
-  if (changes.enabled || changes.followSystem) syncPrePaint();
+  if (changes.enabled || changes.followSystem || changes.schedule) syncPrePaint();
 });
 
 function init() {

@@ -36,5 +36,7 @@ jobs:
           if (missing.length) { console.error('Missing: ' + missing.join(', ')); process.exit(1); }
           console.log('manifest ok, ' + files.length + ' files referenced');
           "
+      - name: Unit tests
+        run: node tools/test-core.js
       - name: Build package
         run: node tools/pack.js

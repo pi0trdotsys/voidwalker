@@ -99,3 +99,20 @@ footer button:hover, .btn:hover { border-color: var(--accent); }
 .signature { display: flex; justify-content: center; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
 .sig { font: 600 10px/1 "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .22em; color: var(--muted); }
 .sig .mark { color: #fff; font-weight: 700; letter-spacing: 0; margin-right: 4px; }
+
+/* Harmonogram */
+.sched { display: grid; gap: 6px; }
+.times { display: flex; align-items: center; gap: 6px; margin-left: 23px; color: var(--muted); font-size: 12px; transition: opacity .15s; }
+.times.dim { opacity: .5; }
+.times input[type="time"] {
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 3px 6px; font: inherit; color-scheme: dark;
+}
+#siteHint { margin: 6px 0 0; }
+
+/* Dostępność: widoczny fokus wszędzie, mniej ruchu na życzenie */
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .swatch:hover { transform: none; }
+}

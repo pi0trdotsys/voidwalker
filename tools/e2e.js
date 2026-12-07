@@ -163,6 +163,13 @@ async function main() {
       const attrs = await ev(`document.querySelectorAll('[data-mt-bg],[data-mt-fg]').length`);
       check('dynamiczny: klasa mt-dyn i przemalowane elementy', st.cls.includes('mt-dyn') && attrs > 10, `${st.cls} / ${attrs} elementów`);
       check('dynamiczny: brak wyjątków JS na stronie', errors.length === 0, errors.join('; '));
+      // Shadow DOM: biały element w otwartym korzeniu dodanym po załadowaniu strony
+      await ev(`(()=>{const h=document.createElement('div');document.body.appendChild(h);` +
+        `const sr=h.attachShadow({mode:'open'});sr.innerHTML='<div id="sd" style="background:#fff;color:#000;padding:8px">shadow</div>';window.__sr=sr;})()`);
+      await sleep(2200);
+      const sh = JSON.parse(await ev(`JSON.stringify({bg:window.__sr.getElementById('sd').hasAttribute('data-mt-bg'),` +
+        `computed:getComputedStyle(window.__sr.getElementById('sd')).backgroundColor,style:!!window.__sr.querySelector('style#mt-rules')})`));
+      check('dynamiczny: Shadow DOM przemalowany', sh.bg && sh.style && sh.computed !== 'rgb(255, 255, 255)', JSON.stringify(sh));
     }, VP);
 
     // 3) wyłączenie per strona i globalne

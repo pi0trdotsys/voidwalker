@@ -27,6 +27,33 @@
 
   const ENGINES = ['filter', 'dynamic'];
 
+  // Witryny, na których zmiana kolorów zwykle psuje wygląd (edytory, mapy, aplikacje canvas).
+  // Można je nadpisać wyborem wersji dla witryny ("Zawsze: …").
+  const DEFAULT_EXCLUDES = [
+    'docs.google.com', 'maps.google.com', 'earth.google.com', 'figma.com', 'excalidraw.com',
+    'miro.com', 'canva.com', 'photopea.com', 'openstreetmap.org', 'desmos.com', 'geogebra.org',
+    'app.diagrams.net', 'lucid.app'
+  ];
+
+  function isDefaultExcluded(host) {
+    return DEFAULT_EXCLUDES.some((d) => host === d || host.endsWith('.' + d));
+  }
+
+  const toMin = (hhmm) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ''));
+    return m ? Math.min(23, +m[1]) * 60 + Math.min(59, +m[2]) : 0;
+  };
+
+  /** Czy bieżąca godzina mieści się w harmonogramie (obsługuje przejście przez północ). */
+  function inSchedule(sch, date) {
+    const now = (date || new Date()).getHours() * 60 + (date || new Date()).getMinutes();
+    const a = toMin(sch.from);
+    const b = toMin(sch.to);
+    if (a === b) return true;
+    return a < b ? now >= a && now < b : now >= a || now < b;
+  }
+
+
   // Ustawienia, które można nadpisać osobno dla danej witryny.
   const TWEAK_KEYS = ['brightness', 'contrast', 'sepia', 'imageBrightness', 'engine'];
 
@@ -41,6 +68,8 @@
     imageBrightness: 90,   // % – jasność zdjęć i wideo
     skipDark: true,        // nie ruszaj stron, które już są ciemne
     followSystem: false,   // włączaj tylko gdy system ma ciemny motyw
+    useDefaultExcludes: true, // pomijaj strony, na których filtr działa źle (edytory, mapy)
+    schedule: { enabled: false, from: '20:00', to: '07:00' }, // włączaj tylko w tych godzinach
     sites: {},             // { "host": "off" | "<id wersji>" }
     siteTweaks: {},        // { "host": { brightness, contrast, sepia, imageBrightness, engine } }
     preview: null          // tymczasowy podgląd wersji z popupu (nie jest eksportowany)
@@ -131,6 +160,7 @@
     const s = Object.assign({}, DEFAULTS, stored);
     s.custom = Object.assign({}, DEFAULTS.custom, stored.custom || {});
     s.sites = Object.assign({}, stored.sites || {});
+    s.schedule = Object.assign({}, DEFAULTS.schedule, stored.schedule || {});
     s.siteTweaks = Object.assign({}, stored.siteTweaks || {});
     return s;
   }
@@ -145,7 +175,7 @@
     const hex = (v) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : undefined);
     const RANGE = { brightness: [50, 150], contrast: [50, 150], sepia: [0, 80], imageBrightness: [40, 100] };
 
-    for (const k of ['enabled', 'skipDark', 'followSystem']) {
+    for (const k of ['enabled', 'skipDark', 'followSystem', 'useDefaultExcludes']) {
       if (typeof raw[k] === 'boolean') out[k] = raw[k];
     }
     if (ids.includes(raw.preset)) out.preset = raw.preset;
@@ -159,6 +189,14 @@
       if (hex(raw.custom.bg)) c.bg = hex(raw.custom.bg);
       if (hex(raw.custom.fg)) c.fg = hex(raw.custom.fg);
       out.custom = c;
+    }
+    if (raw.schedule && typeof raw.schedule === 'object') {
+      const t = (v) => (typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v.padStart(5, '0') : undefined);
+      const sc = {};
+      if (typeof raw.schedule.enabled === 'boolean') sc.enabled = raw.schedule.enabled;
+      if (t(raw.schedule.from)) sc.from = t(raw.schedule.from);
+      if (t(raw.schedule.to)) sc.to = t(raw.schedule.to);
+      out.schedule = sc;
     }
     if (raw.sites && typeof raw.sites === 'object') {
       out.sites = {};
@@ -201,13 +239,15 @@
   }
 
   /** Ustala, czy i jak malować daną witrynę. */
-  function resolve(settings, host, systemDark) {
+  function resolve(settings, host, systemDark, now) {
     if (!settings.enabled) return { active: false, reason: 'disabled' };
     const site = settings.sites[host];
     if (site === 'off') return { active: false, reason: 'site-off' };
     const forced = !!site && site !== 'off';
-    if (!forced && settings.followSystem && !systemDark) {
-      return { active: false, reason: 'system-light' };
+    if (!forced) {
+      if (settings.useDefaultExcludes && isDefaultExcluded(host)) return { active: false, reason: 'default-excluded' };
+      if (settings.followSystem && !systemDark) return { active: false, reason: 'system-light' };
+      if (settings.schedule.enabled && !inSchedule(settings.schedule, now)) return { active: false, reason: 'schedule' };
     }
     const id = settings.preview || (forced ? site : settings.preset);
     return { active: true, preset: getPreset(settings, id), forced, eff: effective(settings, host) };
@@ -223,7 +263,7 @@
   }
 
   g.DM = {
-    PRESETS, ENGINES, TWEAK_KEYS, DEFAULTS, H,
+    PRESETS, ENGINES, TWEAK_KEYS, DEFAULTS, DEFAULT_EXCLUDES, H, isDefaultExcluded, inSchedule,
     matrixValues, applyM, mixHex, preimageHex, toHex,
     hostKey, merge, sanitize, getPreset, effective, resolve, filterExtras
   };

@@ -22,6 +22,8 @@ Tryb ciemny dla każdej strony w **11 wersjach kolorystycznych** (Klasyczny, OLE
 - ciemne logo SVG pozostają czytelne, zdjęcia i wideo zachowują naturalne kolory,
 - menu kontekstowe i skróty: **Alt+Shift+D** włącz/wyłącz, **Alt+Shift+N** następna wersja,
 - eksport i import ustawień, pomijanie stron już ciemnych,
+- harmonogram (tylko o wybranych godzinach) i wbudowana lista wyjątków dla edytorów i map (Google Docs, Figma, …),
+- silnik dynamiczny obsługuje też otwarty Shadow DOM, pseudo-elementy i ramki iframe; popup obsługiwany z klawiatury,
 - interfejs po angielsku i po polsku (zgodnie z językiem przeglądarki).
 
 ## Tech stack

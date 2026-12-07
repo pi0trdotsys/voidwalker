@@ -31,7 +31,7 @@ Czysty JavaScript (bez kroku budowania), Chrome Extension Manifest V3, filtr SVG
 
 1. Otwórz `thorium://extensions` (lub `chrome://extensions`) i włącz **Tryb programisty**.
 2. Kliknij **Załaduj rozpakowane** i wskaż folder z `manifest.json`.
-3. Przypnij ikonę księżyca do paska narzędzi.
+3. Przypnij ikonę Voidwalker (fioletowe oczy) do paska narzędzi.
 
 Paczkę do Chrome Web Store zbudujesz poleceniem `node tools/pack.js` (wynik w `dist/`). Teksty do sklepu i uzasadnienia uprawnień są w `STORE.md`, polityka prywatności w `store/privacy-policy.html`.
 

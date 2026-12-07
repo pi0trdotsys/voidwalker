@@ -1,4 +1,4 @@
-// Generuje ikony PNG (półksiężyc na granatowym tle) bez żadnych zależności.
+// Generuje ikony PNG (fioletowe oczy w ciemnej pustce) bez żadnych zależności.
 // Użycie:  node tools/make-icons.js
 const fs = require('fs');
 const path = require('path');
@@ -43,17 +43,21 @@ function sample(u, v) {
   const dy = Math.max(Math.abs(v - 0.5) - (0.5 - r), 0);
   if (Math.hypot(dx, dy) > r) return null;
 
-  // tło: gradient granatowy
+  // tło: prawie czarna fiolet-granatowa pustka
   const t = (u + v) / 2;
-  let c = [27 - 14 * t, 31 - 16 * t, 58 - 28 * t, 255];
+  let c = [18 - 10 * t, 10 - 6 * t, 30 - 16 * t, 255];
 
-  // półksiężyc = koło minus przesunięte koło
-  const inBig = Math.hypot(u - 0.47, v - 0.52) < 0.30;
-  const inCut = Math.hypot(u - 0.60, v - 0.43) < 0.25;
-  if (inBig && !inCut) c = [245, 230, 168, 255];
+  // poświata wokół oczu
+  const glow = (cx) => Math.exp(-((u - cx) ** 2 / 0.018 + (v - 0.49) ** 2 / 0.012));
+  const g = Math.min(1, glow(0.29) + glow(0.71));
+  c = [c[0] + 110 * g, c[1] + 25 * g, c[2] + 150 * g, 255];
 
-  // gwiazdka
-  if (Math.hypot(u - 0.74, v - 0.30) < 0.04) c = [255, 244, 200, 255];
+  // oczy: fioletowe pasy z jaśniejszym wnętrzem
+  const eye = (u0, u1) => u >= u0 && u <= u1 && v >= 0.41 && v <= 0.57;
+  if (eye(0.13, 0.45) || eye(0.55, 0.87)) {
+    const inner = (u > 0.30 && u < 0.45) || (u > 0.55 && u < 0.70);
+    c = inner ? [245, 208, 254, 255] : [178, 102, 255, 255];
+  }
   return c;
 }
 

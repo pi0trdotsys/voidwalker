@@ -1,55 +1,91 @@
-# Materiały do Chrome Web Store
+# Materiały do Chrome Web Store / Chrome Web Store listing
 
 Paczkę `.zip` przygotujesz poleceniem `node tools/pack.js` (powstaje w `dist/`).
-Publikacja wymaga konta deweloperskiego (jednorazowa opłata rejestracyjna) i wysłania pliku w panelu
-<https://chrome.google.com/webstore/devconsole>. Poniżej gotowe teksty do formularza.
+Wysyłka odbywa się w panelu <https://chrome.google.com/webstore/devconsole> (konto deweloperskie, jednorazowa opłata).
+Poniżej gotowe teksty do formularza, po polsku i po angielsku.
 
-## Krótki opis (do 132 znaków)
+## Polski
+
+### Krótki opis (do 132 znaków)
 
 Własny tryb ciemny dla każdej strony: 11 wersji kolorystycznych, dwa silniki, ustawienia per witryna.
 
-## Opis
+### Opis
 
 Voidwalker przyciemnia dowolną stronę internetową i pozwala wybrać wersję kolorystyczną:
-Klasyczny, OLED, Grafit, Przygaszony, Północ, Las, Śliwka, Ciepły (wieczór), Wysoki kontrast
-albo własne kolory tła i tekstu.
+Klasyczny, OLED, Grafit, Przygaszony, Północ, Las, Śliwka, Ciepły (wieczór), Wysoki kontrast,
+Pustka albo własne kolory tła i tekstu.
 
 - podgląd wersji na żywo po najechaniu na kafelek,
 - dwa silniki: szybki filtr oraz dynamiczny (dokładniejsze kolory),
-- ustawienia osobno dla każdej strony (wersja, jasność, kontrast, ocieplenie),
+- ustawienia osobno dla każdej strony (wersja, silnik, jasność, kontrast, ocieplenie),
 - pomijanie stron, które już są ciemne, oraz tryb zależny od motywu systemu,
 - zdjęcia i wideo zachowują naturalne kolory, ciemne logo SVG pozostają czytelne,
+- brak białego błysku przy ładowaniu, ciemne paski przewijania,
 - skróty klawiszowe i menu kontekstowe, eksport i import ustawień.
 
-## Cel pojedynczy (single purpose)
+### Cel pojedynczy (single purpose)
 
 Zmiana kolorów wyświetlanych stron na ciemne zgodnie z wyborem użytkownika.
 
-## Uzasadnienie uprawnień
+## English
 
-| Uprawnienie | Po co |
-|---|---|
-| `host_permissions: <all_urls>` / skrypt treści | Nałożenie ciemnych kolorów na każdą odwiedzaną stronę oraz pobranie pliku SVG użytego na stronie, by sprawdzić, czy jest ciemny. |
-| `storage` | Zapis ustawień użytkownika lokalnie w przeglądarce. |
-| `scripting` | Rejestracja ciemnego tła stosowanego przed pierwszym malowaniem strony (brak białego błysku). |
-| `contextMenus` | Pozycje menu: wyłączenie na bieżącej stronie, następna wersja, włącz/wyłącz. |
+### Short description (max 132 characters)
 
-## Prywatność
+Custom dark mode for every site: 11 color versions, two engines, per-site settings, no tracking.
+
+### Description
+
+Voidwalker turns any website dark and lets you pick the look: Classic, OLED, Graphite, Dimmed,
+Midnight, Forest, Plum, Warm evening, High contrast, Void, or your own background and text colors.
+
+- live preview: hover a swatch to see the version on the page,
+- two engines: a fast filter and a dynamic one with more accurate colors,
+- per-site settings (version, engine, brightness, contrast, warmth),
+- skips pages that are already dark, optional "only when the OS is dark" mode,
+- photos and videos keep natural colors, dark SVG logos stay readable,
+- no white flash while loading, dark scrollbars,
+- keyboard shortcuts, context menu, settings export and import.
+
+### Single purpose
+
+Change the colors of displayed web pages to a dark theme chosen by the user.
+
+## Uzasadnienie uprawnień / Permission justifications
+
+| Uprawnienie / Permission | PL | EN |
+|---|---|---|
+| `host_permissions: <all_urls>` / content script | Nałożenie ciemnych kolorów na każdą odwiedzaną stronę oraz pobranie pliku SVG użytego na stronie, by sprawdzić, czy jest ciemny. | Apply dark colors to every visited page and fetch SVG images used on the page to check whether they are dark. |
+| `storage` | Zapis ustawień użytkownika lokalnie w przeglądarce. | Store the user's settings locally in the browser. |
+| `scripting` | Rejestracja ciemnego tła stosowanego przed pierwszym malowaniem strony (brak białego błysku). | Register a dark background applied before the first paint (no white flash). |
+| `contextMenus` | Pozycje menu: wyłączenie na bieżącej stronie, następna wersja, włącz/wyłącz. | Menu items: disable on the current site, next version, toggle on/off. |
+
+## Prywatność / Privacy
 
 Rozszerzenie nie zbiera, nie wysyła i nie sprzedaje żadnych danych. Ustawienia są przechowywane
 wyłącznie lokalnie (`chrome.storage.local`). Jedyne żądania sieciowe to pobranie obrazów SVG
 znajdujących się na odwiedzanej stronie (bez ciasteczek), wykonywane w celu analizy ich kolorów.
 
-## Zasoby graficzne
+The extension does not collect, send or sell any data. Settings are stored locally only
+(`chrome.storage.local`). The only network requests are downloads of SVG images found on the
+visited page (without cookies), made to analyze their colors.
 
-- Ikona 128×128: `icons/icon128.png`
-- Zrzuty ekranu (1280×800) i mały kafelek promocyjny (440×280) trzeba wykonać samodzielnie.
+Adres polityki prywatności (do zakładki „Prywatność”):
+`https://pi0trdotsys.github.io/voidwalker/store/privacy-policy.html`
 
-## Gotowe zasoby (folder `store/`)
+## Zasoby graficzne (folder `store/`)
 
-- `store/screenshots/1…5-*-1280x800.png` – zrzuty ekranu (4 wersje kolorystyczne + popup),
+- `icons/icon128.png` – ikona 128×128 (fioletowe oczy),
+- `store/screenshots/1…4-*-1280x800.png` – prawdziwe zrzuty ekranu z rozszerzenia działającego w Thorium (Północ, Pustka, Las, Ciepły),
+- `store/screenshots/5-popup-1280x800.png` – popup (prawdziwy kod interfejsu z atrapą API),
 - `store/screenshots/kafelek-440x280.png` – mały kafelek promocyjny,
-- `store/privacy-policy.html` – polityka prywatności (PL + EN). Adres kontaktowy jest już wpisany; sprawdź go przed publikacją
-  i umieść plik pod publicznym adresem URL
-  (np. GitHub Pages). Ten adres wklejasz w zakładce „Prywatność” w panelu sklepu.
-- Zrzuty odtworzysz poleceniem `node store/build.js` (wymaga zainstalowanego Chrome lub Edge).
+- `store/privacy-policy.html` – polityka prywatności (PL + EN).
+
+Odtwarzanie: `node tools/e2e.js --shots` (zrzuty 1–4 + testy, wymaga Thorium/Chromium),
+`node store/build.js` (popup i kafelek, wymaga Chrome lub Edge).
+
+## Czego nie da się zautomatyzować / Manual steps
+
+- założenie konta deweloperskiego i opłata rejestracyjna,
+- zdjęcie profilu i dane kontaktowe w panelu,
+- kliknięcie „Prześlij do recenzji”.

@@ -31,7 +31,7 @@ Plain JavaScript (no build step), Chrome Extension Manifest V3, SVG `feColorMatr
 
 1. Open `thorium://extensions` (or `chrome://extensions`) and enable **Developer mode**.
 2. Click **Load unpacked** and select the folder with `manifest.json`.
-3. Pin the moon icon to the toolbar.
+3. Pin the Voidwalker icon (purple eyes) to the toolbar.
 
 Build a package for the Chrome Web Store with `node tools/pack.js` (output in `dist/`). Store texts and permission justifications are in `STORE.md`, the privacy policy in `store/privacy-policy.html`.
 

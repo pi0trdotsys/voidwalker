@@ -33,9 +33,5 @@ function shot(name, page, hash, w, h) {
   console.log(name);
 }
 
-shot('1-polnoc-1280x800.png',   'demo.html', '#preset=midnight&engine=dynamic', 1280, 800);
-shot('2-grafit-1280x800.png',   'demo.html', '#preset=graphite&engine=filter',  1280, 800);
-shot('3-las-1280x800.png',      'demo.html', '#preset=forest&engine=dynamic',   1280, 800);
-shot('4-cieply-1280x800.png',   'demo.html', '#preset=warm&engine=dynamic',     1280, 800);
 shot('5-popup-1280x800.png',    'popup-shot.html', '', 1280, 800);
 shot('kafelek-440x280.png',     'tile.html', '', 440, 280);

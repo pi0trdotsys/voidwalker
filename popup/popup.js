@@ -38,15 +38,15 @@
       b.className = 'swatch' + (p.id === 'custom' ? ' custom-sw' : '');
       b.dataset.id = p.id;
       b.setAttribute('role', 'radio');
-      b.title = p.name;
+      b.title = presetName(p.id);
       b.textContent = 'Aa';
       // Podgląd na żywo: wersja jest pokazywana na stronie, dopóki kursor jest nad kafelkiem.
       b.addEventListener('mouseenter', () => {
-        $('#presetName').textContent = DM.getPreset(settings, p.id).name;
+        $('#presetName').textContent = presetName(p.id);
         if (settings.enabled) chrome.storage.local.set({ preview: p.id });
       });
       b.addEventListener('mouseleave', () => {
-        $('#presetName').textContent = DM.getPreset(settings, settings.preset).name;
+        $('#presetName').textContent = presetName(settings.preset);
         chrome.storage.local.remove('preview');
       });
       b.addEventListener('click', () => {
@@ -65,7 +65,7 @@
       b.style.color = p.fg;
       b.setAttribute('aria-checked', String(b.dataset.id === settings.preset));
     }
-    $('#presetName').textContent = DM.getPreset(settings, settings.preset).name;
+    $('#presetName').textContent = presetName(settings.preset);
     $('#customRow').hidden = settings.preset !== 'custom';
   }
 
@@ -84,9 +84,9 @@
       o.textContent = label;
       sel.appendChild(o);
     };
-    add('', 'Domyślnie (' + DM.getPreset(settings, settings.preset).name + ')');
-    add('off', 'Wyłącz tutaj');
-    for (const p of DM.PRESETS) add(p.id, 'Zawsze: ' + p.name);
+    add('', t('siteDefault', presetName(settings.preset)));
+    add('off', t('siteOff'));
+    for (const p of DM.PRESETS) add(p.id, t('siteAlways', presetName(p.id)));
     sel.value = settings.sites[host] || '';
   }
 
@@ -171,6 +171,7 @@
   // ---------------------------------------------------------------- start
 
   async function init() {
+    applyI18n();
     buildPresets();
     settings = DM.merge(await chrome.storage.local.get(null));
     try {

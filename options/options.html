@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Voidwalker – kopia ustawień</title>
+  <title>Voidwalker</title>
   <link rel="stylesheet" href="../popup/popup.css">
   <style>
     body { width: auto; max-width: 560px; margin: 32px auto; padding: 0 16px; }
@@ -16,18 +16,17 @@
   </style>
 </head>
 <body>
-  <h1>Voidwalker – kopia ustawień</h1>
-  <p>Zapisz wszystkie ustawienia (wersja kolorystyczna, suwaki, ustawienia witryn) do pliku
-     i wczytaj je na innym komputerze.</p>
+  <h1 data-i18n="optionsTitle"></h1>
+  <p data-i18n="optionsIntro"></p>
 
   <section class="card">
-    <h2>Eksport</h2>
-    <div class="row"><button class="btn" id="export" type="button">Pobierz plik JSON</button></div>
+    <h2 data-i18n="exportTitle"></h2>
+    <div class="row"><button class="btn" id="export" type="button" data-i18n="downloadJson"></button></div>
   </section>
 
   <section class="card">
-    <h2>Import</h2>
-    <p>Import zastępuje bieżące ustawienia. Nieprawidłowe wartości w pliku są pomijane.</p>
+    <h2 data-i18n="importTitle"></h2>
+    <p data-i18n="importNote"></p>
     <div class="row">
       <input type="file" id="file" accept=".json,application/json">
     </div>
@@ -35,7 +34,10 @@
 
   <div id="status" role="status"></div>
 
+  <div class="signature"><span class="sig"><span class="mark">{N.}</span> NULLPOINTER STUDIO</span></div>
+
   <script src="../shared/core.js"></script>
+  <script src="../shared/i18n.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

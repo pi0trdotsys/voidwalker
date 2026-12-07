@@ -33,5 +33,6 @@ function shot(name, page, hash, w, h) {
   console.log(name);
 }
 
-shot('5-popup-1280x800.png',    'popup-shot.html', '', 1280, 800);
+shot('5-popup-1280x800.png',    'popup-shot.html', '#lang=en', 1280, 800);
+shot('5-popup-pl-1280x800.png', 'popup-shot.html', '#lang=pl', 1280, 800);
 shot('kafelek-440x280.png',     'tile.html', '', 440, 280);

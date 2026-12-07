@@ -3,7 +3,8 @@
   "name": "Voidwalker",
   "short_name": "Voidwalker",
   "version": "1.1.0",
-  "description": "Własny tryb ciemny dla każdej strony – 11 wersji kolorystycznych, dwa silniki, ustawienia per witryna i skróty klawiszowe.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "minimum_chrome_version": "102",
   "icons": {
     "16": "icons/icon16.png",
@@ -31,11 +32,11 @@
   "commands": {
     "toggle-dark": {
       "suggested_key": { "default": "Alt+Shift+D" },
-      "description": "Włącz / wyłącz tryb ciemny"
+      "description": "__MSG_cmdToggle__"
     },
     "next-preset": {
       "suggested_key": { "default": "Alt+Shift+N" },
-      "description": "Następna wersja kolorystyczna"
+      "description": "__MSG_cmdNext__"
     }
   },
   "content_scripts": [

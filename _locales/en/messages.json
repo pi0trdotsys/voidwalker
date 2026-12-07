@@ -1,0 +1,159 @@
+{
+  "extDescription": {
+    "message": "Custom dark mode for every site: 11 color versions, two engines, per-site settings and keyboard shortcuts."
+  },
+  "cmdToggle": {
+    "message": "Turn dark mode on / off"
+  },
+  "cmdNext": {
+    "message": "Next color version"
+  },
+  "menuToggleSite": {
+    "message": "Voidwalker: turn on/off for this site"
+  },
+  "menuNext": {
+    "message": "Voidwalker: next color version"
+  },
+  "menuToggleGlobal": {
+    "message": "Voidwalker: turn on/off everywhere"
+  },
+  "toggleTitle": {
+    "message": "Turn on / off (Alt+Shift+D)"
+  },
+  "thisSite": {
+    "message": "This site"
+  },
+  "colorVersion": {
+    "message": "Color version"
+  },
+  "hoverHint": {
+    "message": "(hover for a live preview)"
+  },
+  "siteOwnSettings": {
+    "message": "Own settings for this site"
+  },
+  "engine": {
+    "message": "Engine"
+  },
+  "engineFilter": {
+    "message": "Filter – fast, universal"
+  },
+  "engineDynamic": {
+    "message": "Dynamic – more accurate colors"
+  },
+  "brightness": {
+    "message": "Brightness"
+  },
+  "contrast": {
+    "message": "Contrast"
+  },
+  "warmth": {
+    "message": "Warmth (less blue light)"
+  },
+  "imageBrightness": {
+    "message": "Image and video brightness"
+  },
+  "skipDark": {
+    "message": "Skip pages that are already dark"
+  },
+  "followSystem": {
+    "message": "Only when the system theme is dark"
+  },
+  "resetDefaults": {
+    "message": "Reset to defaults"
+  },
+  "backupSettings": {
+    "message": "Backup settings…"
+  },
+  "shortcutsHint": {
+    "message": "Alt+Shift+D – on/off · Alt+Shift+N – next version"
+  },
+  "siteDefault": {
+    "message": "Default ($VALUE$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOff": {
+    "message": "Turn off here"
+  },
+  "siteAlways": {
+    "message": "Always: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Voidwalker – settings backup"
+  },
+  "optionsIntro": {
+    "message": "Save all settings (color version, sliders, per-site settings) to a file and load them on another computer."
+  },
+  "exportTitle": {
+    "message": "Export"
+  },
+  "downloadJson": {
+    "message": "Download JSON file"
+  },
+  "importTitle": {
+    "message": "Import"
+  },
+  "importNote": {
+    "message": "Import replaces the current settings. Invalid values in the file are ignored."
+  },
+  "savedFile": {
+    "message": "Saved voidwalker-settings.json."
+  },
+  "fileTooBig": {
+    "message": "The file is too large."
+  },
+  "imported": {
+    "message": "Settings imported."
+  },
+  "badFile": {
+    "message": "Invalid settings file."
+  },
+  "preset_classic": {
+    "message": "Classic"
+  },
+  "preset_oled": {
+    "message": "OLED (black)"
+  },
+  "preset_graphite": {
+    "message": "Graphite"
+  },
+  "preset_dim": {
+    "message": "Dimmed"
+  },
+  "preset_midnight": {
+    "message": "Midnight"
+  },
+  "preset_forest": {
+    "message": "Forest"
+  },
+  "preset_plum": {
+    "message": "Plum"
+  },
+  "preset_warm": {
+    "message": "Warm evening"
+  },
+  "preset_contrast": {
+    "message": "High contrast"
+  },
+  "preset_void": {
+    "message": "Void"
+  },
+  "preset_custom": {
+    "message": "Custom"
+  },
+  "customBg": {
+    "message": "Background"
+  },
+  "customFg": {
+    "message": "Text"
+  }
+}

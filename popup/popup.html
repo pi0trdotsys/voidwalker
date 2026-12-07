@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>Voidwalker</title>
@@ -11,8 +11,8 @@
       <img src="../icons/icon32.png" width="24" height="24" alt="">
       <h1>Voidwalker</h1>
     </div>
-    <label class="switch" title="Włącz / wyłącz (Alt+Shift+D)">
-      <input type="checkbox" id="enabled">
+    <label class="switch" data-i18n-title="toggleTitle">
+      <input type="checkbox" id="enabled" data-i18n-aria="toggleTitle">
       <span class="track"></span>
     </label>
   </header>
@@ -20,48 +20,48 @@
   <main id="main">
     <section id="siteRow" class="card" hidden>
       <div class="site-info">
-        <span class="label">Ta strona</span>
+        <span class="label" data-i18n="thisSite"></span>
         <strong id="siteHost"></strong>
       </div>
       <select id="siteSelect"></select>
     </section>
 
     <section>
-      <h2>Wersja kolorystyczna <small>(najedź, by zobaczyć podgląd)</small></h2>
-      <div id="presets" class="presets" role="radiogroup" aria-label="Wersja kolorystyczna"></div>
+      <h2><span data-i18n="colorVersion"></span> <small data-i18n="hoverHint"></small></h2>
+      <div id="presets" class="presets" role="radiogroup" data-i18n-aria="colorVersion"></div>
       <p id="presetName"></p>
       <div id="customRow" class="custom" hidden>
-        <label>Tło <input type="color" id="customBg"></label>
-        <label>Tekst <input type="color" id="customFg"></label>
+        <label><span data-i18n="customBg"></span> <input type="color" id="customBg"></label>
+        <label><span data-i18n="customFg"></span> <input type="color" id="customFg"></label>
       </div>
     </section>
 
     <section class="card tune">
       <label id="tweakRow" class="check" hidden>
         <input type="checkbox" id="tweak">
-        <span>Własne ustawienia dla tej strony</span>
+        <span data-i18n="siteOwnSettings"></span>
       </label>
       <label class="field">
-        <span>Silnik</span>
+        <span data-i18n="engine"></span>
         <select id="engine">
-          <option value="filter">Filtr – szybki, uniwersalny</option>
-          <option value="dynamic">Dynamiczny – dokładniejsze kolory</option>
+          <option value="filter" data-i18n="engineFilter"></option>
+          <option value="dynamic" data-i18n="engineDynamic"></option>
         </select>
       </label>
       <label class="slider">
-        <span>Jasność <output id="brightnessOut"></output></span>
+        <span><span data-i18n="brightness"></span> <output id="brightnessOut"></output></span>
         <input type="range" id="brightness" min="50" max="150" step="1">
       </label>
       <label class="slider">
-        <span>Kontrast <output id="contrastOut"></output></span>
+        <span><span data-i18n="contrast"></span> <output id="contrastOut"></output></span>
         <input type="range" id="contrast" min="50" max="150" step="1">
       </label>
       <label class="slider">
-        <span>Ocieplenie (mniej niebieskiego) <output id="sepiaOut"></output></span>
+        <span><span data-i18n="warmth"></span> <output id="sepiaOut"></output></span>
         <input type="range" id="sepia" min="0" max="80" step="1">
       </label>
       <label class="slider">
-        <span>Jasność zdjęć i wideo <output id="imageBrightnessOut"></output></span>
+        <span><span data-i18n="imageBrightness"></span> <output id="imageBrightnessOut"></output></span>
         <input type="range" id="imageBrightness" min="40" max="100" step="1">
       </label>
     </section>
@@ -69,24 +69,26 @@
     <section class="checks">
       <label class="check">
         <input type="checkbox" id="skipDark">
-        <span>Pomijaj strony, które już są ciemne</span>
+        <span data-i18n="skipDark"></span>
       </label>
       <label class="check">
         <input type="checkbox" id="followSystem">
-        <span>Włączaj tylko przy ciemnym motywie systemu</span>
+        <span data-i18n="followSystem"></span>
       </label>
     </section>
   </main>
 
   <footer>
     <div class="actions">
-      <button id="reset" type="button">Przywróć domyślne</button>
-      <button id="backup" type="button">Kopia ustawień…</button>
+      <button id="reset" type="button" data-i18n="resetDefaults"></button>
+      <button id="backup" type="button" data-i18n="backupSettings"></button>
     </div>
-    <span class="hint">Alt+Shift+D – włącz/wyłącz · Alt+Shift+N – następna wersja</span>
+    <span class="hint" data-i18n="shortcutsHint"></span>
+    <div class="signature"><span class="sig"><span class="mark">{N.}</span> NULLPOINTER STUDIO</span></div>
   </footer>
 
   <script src="../shared/core.js"></script>
+  <script src="../shared/i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

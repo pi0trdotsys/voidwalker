@@ -45,9 +45,9 @@ async function syncPrePaint() {
 function createMenus() {
   chrome.contextMenus.removeAll(() => {
     const contexts = ['page', 'action'];
-    chrome.contextMenus.create({ id: 'toggle-site', title: 'Voidwalker: włącz/wyłącz na tej stronie', contexts });
-    chrome.contextMenus.create({ id: 'next-preset', title: 'Voidwalker: następna wersja kolorystyczna', contexts });
-    chrome.contextMenus.create({ id: 'toggle-global', title: 'Voidwalker: włącz/wyłącz wszędzie', contexts });
+    chrome.contextMenus.create({ id: 'toggle-site', title: chrome.i18n.getMessage('menuToggleSite'), contexts });
+    chrome.contextMenus.create({ id: 'next-preset', title: chrome.i18n.getMessage('menuNext'), contexts });
+    chrome.contextMenus.create({ id: 'toggle-global', title: chrome.i18n.getMessage('menuToggleGlobal'), contexts });
   });
 }
 

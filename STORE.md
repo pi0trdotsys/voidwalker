@@ -84,6 +84,15 @@ Adres polityki prywatności (do zakładki „Prywatność”):
 Odtwarzanie: `node tools/e2e.js --shots` (zrzuty 1–4 + testy, wymaga Thorium/Chromium),
 `node store/build.js` (popup i kafelek, wymaga Chrome lub Edge).
 
+## Języki / Languages
+
+Interfejs rozszerzenia jest dwujęzyczny (`_locales/en`, `_locales/pl`; domyślny: angielski). W panelu sklepu ustaw
+angielski jako język domyślny listingu i dodaj polskie tłumaczenie z sekcji „Polski” powyżej.
+Zrzuty: `5-popup-1280x800.png` (EN) i `5-popup-pl-1280x800.png` (PL); zrzuty 1–4 mają angielską stronę demo.
+
+The UI is bilingual (`_locales/en`, `_locales/pl`; default: English). Set English as the default store listing language
+and add the Polish translation from the section above.
+
 ## Czego nie da się zautomatyzować / Manual steps
 
 - założenie konta deweloperskiego i opłata rejestracyjna,

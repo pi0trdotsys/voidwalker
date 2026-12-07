@@ -21,7 +21,8 @@ Dark mode for any website, in **11 color versions** (Classic, OLED, Graphite, Di
 - no white flash on load, dark scrollbars,
 - dark SVG logos stay readable, photos and video keep natural colors,
 - context menu and shortcuts: **Alt+Shift+D** toggle, **Alt+Shift+N** next version,
-- settings export and import, skips pages that are already dark.
+- settings export and import, skips pages that are already dark,
+- interface in English and Polish (follows the browser language).
 
 ## Tech stack
 
@@ -42,3 +43,7 @@ Active
 ## License
 
 MIT - see [LICENSE](LICENSE)
+
+---
+
+**{N.} NULLPOINTER STUDIO**

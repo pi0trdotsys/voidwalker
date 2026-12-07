@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Zrzut popupu</title>
+<title>Popup screenshot</title>
 <style>
   body { margin: 0; width: 1280px; height: 800px; overflow: hidden; color: #e6e8ee;
          font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
@@ -14,20 +14,32 @@
   .text li { margin: 10px 0; font-size: 18px; list-style: none; padding-left: 28px; position: relative; }
   .text li::before { content: "✓"; position: absolute; left: 0; color: #7aa2ff; font-weight: 700; }
   ul { padding: 0; margin: 0; }
-  iframe { width: 340px; height: 720px; border: 1px solid #2c303a; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #15171c; }
+  iframe { width: 340px; height: 760px; border: 1px solid #2c303a; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.6); background: #15171c; }
+  .sig { position: absolute; left: 185px; bottom: 60px; font: 600 12px/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .26em; color: #7a8299; }
+  .sig .mark { color: #fff; letter-spacing: 0; margin-right: 6px; }
 </style>
 </head>
 <body>
   <div class="text">
-    <h1>11 wersji trybu ciemnego</h1>
-    <p>Jedno kliknięcie, podgląd na żywo i ustawienia osobno dla każdej strony.</p>
-    <ul>
-      <li>Podgląd po najechaniu na kafelek</li>
-      <li>Silnik filtra lub dynamiczny</li>
-      <li>Jasność, kontrast, ocieplenie</li>
-      <li>Skróty klawiszowe i menu kontekstowe</li>
-    </ul>
+    <h1 id="h"></h1>
+    <p id="p"></p>
+    <ul id="ul"></ul>
   </div>
-  <iframe src="popup-frame.html#preset=midnight"></iframe>
+  <div class="sig"><span class="mark">{N.}</span> NULLPOINTER STUDIO</div>
+  <iframe id="f"></iframe>
+  <script>
+    const lang = new URLSearchParams(location.hash.slice(1)).get('lang') || 'en';
+    const T = {
+      en: ['11 dark mode versions', 'One click, a live preview and separate settings for every site.',
+           ['Live preview on hover', 'Filter or dynamic engine', 'Brightness, contrast, warmth', 'Shortcuts and context menu']],
+      pl: ['11 wersji trybu ciemnego', 'Jedno kliknięcie, podgląd na żywo i ustawienia osobno dla każdej strony.',
+           ['Podgląd po najechaniu na kafelek', 'Silnik filtra lub dynamiczny', 'Jasność, kontrast, ocieplenie', 'Skróty klawiszowe i menu kontekstowe']]
+    }[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('h').textContent = T[0];
+    document.getElementById('p').textContent = T[1];
+    document.getElementById('ul').innerHTML = T[2].map((x) => '<li>' + x + '</li>').join('');
+    document.getElementById('f').src = 'popup-frame.html#preset=midnight&lang=' + lang;
+  </script>
 </body>
 </html>

@@ -21,7 +21,8 @@ Tryb ciemny dla każdej strony w **11 wersjach kolorystycznych** (Klasyczny, OLE
 - brak białego błysku przy ładowaniu, ciemne paski przewijania,
 - ciemne logo SVG pozostają czytelne, zdjęcia i wideo zachowują naturalne kolory,
 - menu kontekstowe i skróty: **Alt+Shift+D** włącz/wyłącz, **Alt+Shift+N** następna wersja,
-- eksport i import ustawień, pomijanie stron już ciemnych.
+- eksport i import ustawień, pomijanie stron już ciemnych,
+- interfejs po angielsku i po polsku (zgodnie z językiem przeglądarki).
 
 ## Tech stack
 
@@ -42,3 +43,7 @@ Aktywny
 ## Licencja
 
 MIT - zobacz [LICENSE](LICENSE)
+
+---
+
+**{N.} NULLPOINTER STUDIO**

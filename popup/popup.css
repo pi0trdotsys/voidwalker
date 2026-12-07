@@ -94,3 +94,8 @@ footer button, .btn {
 }
 footer button:hover, .btn:hover { border-color: var(--accent); }
 .hint { font-size: 11px; color: var(--muted); }
+
+/* sygnatura studia */
+.signature { display: flex; justify-content: center; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.sig { font: 600 10px/1 "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .22em; color: var(--muted); }
+.sig .mark { color: #fff; font-weight: 700; letter-spacing: 0; margin-right: 4px; }

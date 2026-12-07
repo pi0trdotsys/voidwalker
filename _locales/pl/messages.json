@@ -1,0 +1,159 @@
+{
+  "extDescription": {
+    "message": "Własny tryb ciemny dla każdej strony: 11 wersji kolorystycznych, dwa silniki, ustawienia per witryna i skróty klawiszowe."
+  },
+  "cmdToggle": {
+    "message": "Włącz / wyłącz tryb ciemny"
+  },
+  "cmdNext": {
+    "message": "Następna wersja kolorystyczna"
+  },
+  "menuToggleSite": {
+    "message": "Voidwalker: włącz/wyłącz na tej stronie"
+  },
+  "menuNext": {
+    "message": "Voidwalker: następna wersja kolorystyczna"
+  },
+  "menuToggleGlobal": {
+    "message": "Voidwalker: włącz/wyłącz wszędzie"
+  },
+  "toggleTitle": {
+    "message": "Włącz / wyłącz (Alt+Shift+D)"
+  },
+  "thisSite": {
+    "message": "Ta strona"
+  },
+  "colorVersion": {
+    "message": "Wersja kolorystyczna"
+  },
+  "hoverHint": {
+    "message": "(najedź, by zobaczyć podgląd)"
+  },
+  "siteOwnSettings": {
+    "message": "Własne ustawienia dla tej strony"
+  },
+  "engine": {
+    "message": "Silnik"
+  },
+  "engineFilter": {
+    "message": "Filtr – szybki, uniwersalny"
+  },
+  "engineDynamic": {
+    "message": "Dynamiczny – dokładniejsze kolory"
+  },
+  "brightness": {
+    "message": "Jasność"
+  },
+  "contrast": {
+    "message": "Kontrast"
+  },
+  "warmth": {
+    "message": "Ocieplenie (mniej niebieskiego)"
+  },
+  "imageBrightness": {
+    "message": "Jasność zdjęć i wideo"
+  },
+  "skipDark": {
+    "message": "Pomijaj strony, które już są ciemne"
+  },
+  "followSystem": {
+    "message": "Włączaj tylko przy ciemnym motywie systemu"
+  },
+  "resetDefaults": {
+    "message": "Przywróć domyślne"
+  },
+  "backupSettings": {
+    "message": "Kopia ustawień…"
+  },
+  "shortcutsHint": {
+    "message": "Alt+Shift+D – włącz/wyłącz · Alt+Shift+N – następna wersja"
+  },
+  "siteDefault": {
+    "message": "Domyślnie ($VALUE$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOff": {
+    "message": "Wyłącz tutaj"
+  },
+  "siteAlways": {
+    "message": "Zawsze: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Voidwalker – kopia ustawień"
+  },
+  "optionsIntro": {
+    "message": "Zapisz wszystkie ustawienia (wersja kolorystyczna, suwaki, ustawienia witryn) do pliku i wczytaj je na innym komputerze."
+  },
+  "exportTitle": {
+    "message": "Eksport"
+  },
+  "downloadJson": {
+    "message": "Pobierz plik JSON"
+  },
+  "importTitle": {
+    "message": "Import"
+  },
+  "importNote": {
+    "message": "Import zastępuje bieżące ustawienia. Nieprawidłowe wartości w pliku są pomijane."
+  },
+  "savedFile": {
+    "message": "Zapisano plik voidwalker-ustawienia.json."
+  },
+  "fileTooBig": {
+    "message": "Plik jest zbyt duży."
+  },
+  "imported": {
+    "message": "Zaimportowano ustawienia."
+  },
+  "badFile": {
+    "message": "Nieprawidłowy plik ustawień."
+  },
+  "preset_classic": {
+    "message": "Klasyczny"
+  },
+  "preset_oled": {
+    "message": "OLED (czerń)"
+  },
+  "preset_graphite": {
+    "message": "Grafit"
+  },
+  "preset_dim": {
+    "message": "Przygaszony"
+  },
+  "preset_midnight": {
+    "message": "Północ"
+  },
+  "preset_forest": {
+    "message": "Las"
+  },
+  "preset_plum": {
+    "message": "Śliwka"
+  },
+  "preset_warm": {
+    "message": "Ciepły (wieczór)"
+  },
+  "preset_contrast": {
+    "message": "Wysoki kontrast"
+  },
+  "preset_void": {
+    "message": "Pustka"
+  },
+  "preset_custom": {
+    "message": "Własny"
+  },
+  "customBg": {
+    "message": "Tło"
+  },
+  "customFg": {
+    "message": "Tekst"
+  }
+}

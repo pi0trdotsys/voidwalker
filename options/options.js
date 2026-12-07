@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  applyI18n();
+  document.title = t('optionsTitle');
   const status = document.getElementById('status');
   const say = (text, cls) => { status.textContent = text; status.className = cls || ''; };
 
@@ -10,19 +12,19 @@
     const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'voidwalker-ustawienia.json';
+    a.download = 'voidwalker-settings.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    say('Zapisano plik voidwalker-ustawienia.json.', 'ok');
+    say(t('savedFile'), 'ok');
   });
 
   document.getElementById('file').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 1024 * 1024) { say('Plik jest zbyt duży.', 'err'); return; }
+    if (file.size > 1024 * 1024) { say(t('fileTooBig'), 'err'); return; }
     try {
       const raw = JSON.parse(await file.text());
       const clean = DM.sanitize(raw);
@@ -31,9 +33,9 @@
       delete settings.preview;
       await chrome.storage.local.clear();
       await chrome.storage.local.set(settings);
-      say('Zaimportowano ustawienia.', 'ok');
+      say(t('imported'), 'ok');
     } catch (err) {
-      say('Nieprawidłowy plik ustawień.', 'err');
+      say(t('badFile'), 'err');
     }
   });
 })();

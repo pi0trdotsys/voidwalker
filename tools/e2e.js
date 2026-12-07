@@ -9,6 +9,7 @@ const { spawn, execSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 const WANT_SHOTS = process.argv.includes('--shots');
+const LANG = (process.argv.find((a) => a.startsWith('--lang=')) || '--lang=en-US').slice(7);
 const BROWSER = [
   process.env.E2E_BROWSER,
   path.join(process.env.LOCALAPPDATA || '', 'Thorium/Application/thorium.exe'),
@@ -74,7 +75,7 @@ async function main() {
   const child = spawn(BROWSER, [
     '--headless=new', `--user-data-dir=${profile}`, `--remote-debugging-port=${debugPort}`,
     `--load-extension=${root}`, '--no-first-run', '--no-default-browser-check',
-    '--disable-gpu', '--hide-scrollbars', 'about:blank'
+    '--disable-gpu', '--hide-scrollbars', `--lang=${LANG}`, 'about:blank'
   ], { stdio: 'ignore' });
 
   let cdp;
@@ -85,16 +86,22 @@ async function main() {
     if (!cdp) throw new Error('Przeglądarka nie odpowiada');
 
     // service worker rozszerzenia
+    // Szukamy service workera NASZEGO rozszerzenia (Thorium ma też wbudowane rozszerzenia).
     let sw = null;
+    let swSessionFound = null;
     for (let i = 0; i < 40 && !sw; i++) {
       const { targetInfos } = await cdp.send('Target.getTargets');
-      sw = targetInfos.find((t) => t.type === 'service_worker' && t.url.includes('/background.js'));
+      for (const t of targetInfos.filter((x) => x.type === 'service_worker' && x.url.includes('/background.js'))) {
+        const { sessionId } = await cdp.send('Target.attachToTarget', { targetId: t.targetId, flatten: true });
+        const r = await cdp.send('Runtime.evaluate', { expression: 'chrome.runtime.getManifest().short_name', returnByValue: true }, sessionId).catch(() => null);
+        if (r && r.result && r.result.value === 'Voidwalker') { sw = t; swSessionFound = sessionId; break; }
+      }
       if (!sw) await sleep(500);
     }
     check('rozszerzenie załadowane, service worker działa', !!sw, sw && sw.url);
     if (!sw) return;
     const extId = new URL(sw.url).host;
-    const { sessionId: swSession } = await cdp.send('Target.attachToTarget', { targetId: sw.targetId, flatten: true });
+    const swSession = swSessionFound;
     const swEval = async (expr) => {
       const r = await cdp.send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }, swSession);
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception.description || 'błąd');
@@ -176,6 +183,12 @@ async function main() {
       const n = await ev(`document.querySelectorAll('.swatch').length`);
       const title = await ev(`document.querySelector('h1').textContent`);
       check('popup: 11 kafelków wersji i nazwa Voidwalker', n === 11 && title === 'Voidwalker', `${n} / ${title}`);
+      const expect = LANG.startsWith('pl') ? ['Wersja kolorystyczna', 'Pustka'] : ['Color version', 'Void'];
+      const got = [await ev(`document.querySelector('[data-i18n="colorVersion"]').textContent`),
+        await ev(`document.querySelector('.swatch[data-id="void"]').title`)];
+      check(`popup: interfejs przetłumaczony (${LANG})`, got[0] === expect[0] && got[1] === expect[1], got.join(' / '));
+      const opt = await ev(`[...document.querySelectorAll('#siteSelect option')].length`);
+      check('popup: brak niezlokalizowanych kluczy', !(await ev(`document.body.innerText.includes('preset_')`)));
       check('popup: brak wyjątków JS', errors.length === 0, errors.join('; '));
     }, { width: 340, height: 740 });
     await withTab(`chrome-extension://${extId}/options/options.html`, async ({ ev, errors }) => {

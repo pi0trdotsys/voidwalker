@@ -10,7 +10,7 @@ Własny tryb ciemny dla każdej strony: 11 wersji kolorystycznych, dwa silniki, 
 
 ## Opis
 
-Mroczny Tryb przyciemnia dowolną stronę internetową i pozwala wybrać wersję kolorystyczną:
+Voidwalker przyciemnia dowolną stronę internetową i pozwala wybrać wersję kolorystyczną:
 Klasyczny, OLED, Grafit, Przygaszony, Północ, Las, Śliwka, Ciepły (wieczór), Wysoki kontrast
 albo własne kolory tła i tekstu.
 

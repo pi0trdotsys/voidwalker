@@ -1,5 +1,5 @@
 /*
- * Mroczny Tryb – wspólny rdzeń (skrypt treści, popup, opcje i tło).
+ * Voidwalker – wspólny rdzeń (skrypt treści, popup, opcje i tło).
  *
  * Silnik "filtr": na <html> nakładany jest filtr SVG (feColorMatrix), który
  * odwraca jasność z zachowaniem odcieni i mapuje biel -> kolor tła,

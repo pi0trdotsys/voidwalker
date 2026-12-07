@@ -10,12 +10,12 @@
     const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'mroczny-tryb-ustawienia.json';
+    a.download = 'voidwalker-ustawienia.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    say('Zapisano plik mroczny-tryb-ustawienia.json.', 'ok');
+    say('Zapisano plik voidwalker-ustawienia.json.', 'ok');
   });
 
   document.getElementById('file').addEventListener('change', async (e) => {

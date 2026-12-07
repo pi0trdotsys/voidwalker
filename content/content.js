@@ -1,5 +1,5 @@
 /*
- * Mroczny Tryb – skrypt treści.
+ * Voidwalker – skrypt treści.
  *
  * Dwa silniki:
  *  - "filter":  filtr SVG na <html>; zdjęcia/wideo/tła-obrazki są "odwracane z powrotem".
@@ -10,8 +10,8 @@
   'use strict';
 
   const DM = globalThis.DM;
-  if (!DM || window.__mrocznyTrybLoaded) return;
-  window.__mrocznyTrybLoaded = true;
+  if (!DM || window.__voidwalkerLoaded) return;
+  window.__voidwalkerLoaded = true;
 
   const CLASS_F = 'mt-on';
   const CLASS_D = 'mt-dyn';

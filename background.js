@@ -1,4 +1,4 @@
-/* Mroczny Tryb – tło: skróty, menu kontekstowe, pre-paint, pobieranie SVG. */
+/* Voidwalker – tło: skróty, menu kontekstowe, pre-paint, pobieranie SVG. */
 importScripts('shared/core.js');
 
 const PRE_ID = 'mt-pre';
@@ -45,9 +45,9 @@ async function syncPrePaint() {
 function createMenus() {
   chrome.contextMenus.removeAll(() => {
     const contexts = ['page', 'action'];
-    chrome.contextMenus.create({ id: 'toggle-site', title: 'Mroczny Tryb: włącz/wyłącz na tej stronie', contexts });
-    chrome.contextMenus.create({ id: 'next-preset', title: 'Mroczny Tryb: następna wersja kolorystyczna', contexts });
-    chrome.contextMenus.create({ id: 'toggle-global', title: 'Mroczny Tryb: włącz/wyłącz wszędzie', contexts });
+    chrome.contextMenus.create({ id: 'toggle-site', title: 'Voidwalker: włącz/wyłącz na tej stronie', contexts });
+    chrome.contextMenus.create({ id: 'next-preset', title: 'Voidwalker: następna wersja kolorystyczna', contexts });
+    chrome.contextMenus.create({ id: 'toggle-global', title: 'Voidwalker: włącz/wyłącz wszędzie', contexts });
   });
 }
 

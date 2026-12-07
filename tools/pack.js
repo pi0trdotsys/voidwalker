@@ -1,4 +1,4 @@
-// Pakuje rozszerzenie do dist/mroczny-tryb-<wersja>.zip (do Chrome Web Store
+// Pakuje rozszerzenie do dist/voidwalker-<wersja>.zip (do Chrome Web Store
 // lub do przeniesienia na inny komputer). Bez zależności.
 // Użycie:  node tools/pack.js
 const fs = require('fs');
@@ -67,6 +67,6 @@ end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
 end.writeUInt32LE(cdSize, 12); end.writeUInt32LE(offset, 16);
 
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-const out = path.join(root, 'dist', `mroczny-tryb-${manifest.version}.zip`);
+const out = path.join(root, 'dist', `voidwalker-${manifest.version}.zip`);
 fs.writeFileSync(out, Buffer.concat([...locals, ...centrals, end]));
 console.log(`${files.length} plików -> ${path.relative(root, out)} (${fs.statSync(out).size} B)`);

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Mroczny Tryb",
-  "short_name": "Mroczny Tryb",
+  "name": "Voidwalker",
+  "short_name": "Voidwalker",
   "version": "1.1.0",
   "description": "Własny tryb ciemny dla każdej strony – 11 wersji kolorystycznych, dwa silniki, ustawienia per witryna i skróty klawiszowe.",
   "minimum_chrome_version": "102",
@@ -17,7 +17,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Mroczny Tryb",
+    "default_title": "Voidwalker",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

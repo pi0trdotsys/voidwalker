@@ -1,54 +1,44 @@
-# Mroczny Tryb – rozszerzenie do Chrome / Thorium (Manifest V3)
+# Voidwalker (voidwalker)
 
-Własny tryb ciemny dla dowolnej strony, w **10 wersjach kolorystycznych**:
-Klasyczny, OLED (czerń), Grafit, Przygaszony, Północ, Las, Śliwka, Ciepły (wieczór),
-Wysoki kontrast, Pustka oraz Własny (dowolne kolory tła i tekstu).
+**Custom dark mode extension for Chrome and Thorium · Własny tryb ciemny do Chrome i Thorium**
 
-## Instalacja w Thorium
+🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-1. Otwórz `thorium://extensions`.
-2. Włącz **Tryb programisty**.
-3. **Załaduj rozpakowane** i wskaż ten folder (ten, w którym leży `manifest.json`).
-4. Po aktualizacji plików kliknij w kafelku rozszerzenia przycisk odświeżania.
+[![License](https://img.shields.io/github/license/pi0trdotsys/voidwalker)](LICENSE)
 
-Skróty klawiszowe zmienisz w `thorium://extensions/shortcuts`.
+Dark mode for any website, in **11 color versions** (Classic, OLED, Graphite, Dimmed, Midnight, Forest, Plum, Warm evening, High contrast, Void and Custom). Manifest V3, no tracking, no external code.
 
-## Funkcje
+## Screenshots
 
-- podgląd wersji na żywo po najechaniu na kafelek w popupie,
-- dwa silniki: **Filtr** (szybki, uniwersalny) i **Dynamiczny** (ciemne elementy zostają ciemne, dokładniejsze kolory),
-- ustawienia per witryna: wersja, silnik, jasność, kontrast, ocieplenie, jasność zdjęć,
-- brak białego błysku przy ładowaniu (ciemne tło wstrzykiwane przed malowaniem),
-- ciemne logo SVG w `<img>` są odwracane razem ze stroną, białe zostają białe,
-- ciemny pasek przewijania,
-- menu kontekstowe (prawy przycisk na stronie lub ikonie): wyłącz na tej stronie, następna wersja, włącz/wyłącz,
-- skróty: **Alt+Shift+D** (włącz/wyłącz), **Alt+Shift+N** (następna wersja),
-- eksport i import ustawień (popup -> „Kopia ustawień…”),
-- pomijanie stron już ciemnych (mediana z kilku punktów ekranu), tryb „tylko przy ciemnym systemie”.
+![Midnight](store/screenshots/1-polnoc-1280x800.png)
+![Popup](store/screenshots/5-popup-1280x800.png)
 
-## Pakowanie
+## Features
 
-```
-node tools/pack.js      # -> dist/mroczny-tryb-<wersja>.zip
-```
-Teksty i uzasadnienia uprawnień do Chrome Web Store: `STORE.md`.
+- live preview: hover a swatch in the popup to see the version on the page,
+- two engines: **Filter** (fast, universal) and **Dynamic** (dark elements stay dark, more accurate colors),
+- per-site settings: version, engine, brightness, contrast, warmth, image brightness,
+- no white flash on load, dark scrollbars,
+- dark SVG logos stay readable, photos and video keep natural colors,
+- context menu and shortcuts: **Alt+Shift+D** toggle, **Alt+Shift+N** next version,
+- settings export and import, skips pages that are already dark.
 
-## Ograniczenia
+## Tech stack
 
-- Silnik filtra odwraca też elementy, które były już ciemne (np. ciemny pasek nawigacji) – wtedy użyj silnika dynamicznego.
-- Silnik dynamiczny nie przekolorowuje pseudo-elementów (`::before`/`::after`) ani obrazków-teł.
-- Uprawnienie „wszystkie strony” jest konieczne do działania na każdej witrynie.
+Plain JavaScript (no build step), Chrome Extension Manifest V3, SVG `feColorMatrix` filter, `chrome.storage`, `chrome.scripting`.
 
-## Struktura
+## Getting started
 
-```
-manifest.json        konfiguracja MV3
-background.js        skróty, menu, pre-paint, pobieranie SVG
-shared/core.js       wersje kolorystyczne, ustawienia, macierz filtra
-content/content.js   oba silniki
-content/pre.css      ciemne tło przed malowaniem
-popup/  options/     interfejs i kopia ustawień
-icons/               ikony (generator: node tools/make-icons.js)
-tools/pack.js        pakowanie do .zip
-test/harness.html    strona testowa z atrapą API (serwuj przez http, nie file://)
-```
+1. Open `thorium://extensions` (or `chrome://extensions`) and enable **Developer mode**.
+2. Click **Load unpacked** and select the folder with `manifest.json`.
+3. Pin the moon icon to the toolbar.
+
+Build a package for the Chrome Web Store with `node tools/pack.js` (output in `dist/`). Store texts and permission justifications are in `STORE.md`, the privacy policy in `store/privacy-policy.html`.
+
+## Project status
+
+Active
+
+## License
+
+MIT - see [LICENSE](LICENSE)

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  extension:
+    name: Validate extension
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: JavaScript syntax check
+        run: |
+          find . -name '*.js' -not -path './.git/*' -print0 | xargs -0 -n1 node --check
+      - name: Manifest check (valid JSON, referenced files exist)
+        run: |
+          node -e "
+          const fs = require('fs');
+          const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          const files = [m.background.service_worker, m.action.default_popup, m.options_ui.page,
+            ...Object.values(m.icons), ...m.content_scripts.flatMap((c) => c.js)];
+          const missing = files.filter((f) => !fs.existsSync(f));
+          if (missing.length) { console.error('Missing: ' + missing.join(', ')); process.exit(1); }
+          console.log('manifest ok, ' + files.length + ' files referenced');
+          "
+      - name: Build package
+        run: node tools/pack.js

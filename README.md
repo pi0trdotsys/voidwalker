@@ -5,6 +5,7 @@
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
 [![License](https://img.shields.io/github/license/pi0trdotsys/voidwalker)](LICENSE)
+[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/pi0trdotsys/voidwalker)](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/voidwalker)
 
 Dark mode for any website, in **11 color versions** (Classic, OLED, Graphite, Dimmed, Midnight, Forest, Plum, Warm evening, High contrast, Void and Custom). Manifest V3, no tracking, no external code.
 

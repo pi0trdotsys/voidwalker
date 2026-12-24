@@ -11,9 +11,11 @@ jobs:
   release:
     name: Build ZIP and publish release
     runs-on: ubuntu-latest
-    # contents: write only for "gh release create" in the last step (this job alone).
+    # Write access for this job alone: contents for "gh release create" in the last step, the other two for the provenance.
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -30,9 +32,18 @@ jobs:
         run: node tools/test-core.js
       - name: Build package
         run: node tools/pack.js
+      # A signed record of the commit and workflow that built the ZIP, kept by GitHub and attached to the release.
+      # To check a download: gh attestation verify voidwalker-X.Y.Z.zip --repo pi0trdotsys/voidwalker
+      - name: Build provenance
+        id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/voidwalker-*.zip
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          PROVENANCE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/voidwalker-*.zip \
+          cp "$PROVENANCE" "dist/voidwalker-${GITHUB_REF_NAME#v}.intoto.jsonl"
+          gh release create "$GITHUB_REF_NAME" dist/voidwalker-*.zip dist/voidwalker-*.intoto.jsonl \
             --repo "$GITHUB_REPOSITORY" --title "Voidwalker ${GITHUB_REF_NAME}" --generate-notes
